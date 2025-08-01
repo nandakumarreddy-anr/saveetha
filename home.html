@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saveetha University - Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .dashboard-container {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHf1SSWXxZSYuZJb_L1C4bnT-CXebYdngnzA&s');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+            <h1><i class="fas fa-user-graduate"></i> Saveetha University</h1>
+            <div class="student-info">
+                Welcome, <span id="displayName"></span>
+            </div>
+        </header>
+        
+        <div class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="#" id="homeLink"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" id="cgpaLink"><i class="fas fa-calculator"></i> CGPA Calculator</a></li>
+                <li><a href="#" id="attendanceLink"><i class="fas fa-calendar-check"></i> Attendance Calculator</a></li>
+                <li><a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <main id="mainContent">
+            <div class="welcome-message">
+                <h2>Student Dashboard</h2>
+                <p>Select an option from the menu to get started with your academic tools.</p>
+                <div class="university-info">
+                    <h3>Saveetha University</h3>
+                    <p>Spark Curiosity, Ignite Potential</p>
+                </div>
+            </div>
+            
+            <div class="calculator-container" id="cgpaCalculator" style="display: none;">
+                <h2><i class="fas fa-calculator"></i> CGPA Calculator</h2>
+                <div class="grade-inputs">
+                    <div class="form-group">
+                        <label>Number of Subjects Completed:</label>
+                        <input type="number" id="totalSubjects" min="1" value="1">
+                    </div>
+                    <div class="grade-counts">
+                        <div class="form-group">
+                            <label>S Grades (10 points):</label>
+                            <input type="number" id="sGrades" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>A Grades (9 points):</label>
+                            <input type="number" id="aGrades" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>B Grades (8 points):</label>
+                            <input type="number" id="bGrades" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>C Grades (7 points):</label>
+                            <input type="number" id="cGrades" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>D Grades (6 points):</label>
+                            <input type="number" id="dGrades" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>E Grades (5 points):</label>
+                            <input type="number" id="eGrades" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+                <button id="calculateCGPA">Calculate CGPA <i class="fas fa-calculator"></i></button>
+                <div id="cgpaResult"></div>
+                <div id="gradeSummary"></div>
+            </div>
+            
+            <div class="calculator-container" id="attendanceCalculator" style="display: none;">
+                <h2><i class="fas fa-calendar-check"></i> Attendance Calculator</h2>
+                <div class="form-group">
+                    <label for="classesAttended">Classes Attended:</label>
+                    <input type="number" id="classesAttended" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="classesConducted">Classes Conducted:</label>
+                    <input type="number" id="classesConducted" min="1">
+                </div>
+                <button id="calculateAttendance">Calculate Attendance <i class="fas fa-percentage"></i></button>
+                <div id="attendanceResult"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
